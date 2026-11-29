@@ -2,7 +2,8 @@
 *.keystore
 *.jks
 *.properties
-!gradle.properties.example
+local.properties
+gradle.properties.example
 keystore_b64.txt
 
 # Local files
@@ -20,7 +21,7 @@ captures/
 *.log
 logs/
 
-# Android
+# Android build
 *.apk
 *.apkm
 *.aab
@@ -42,11 +43,7 @@ tokens/
 
 # Large files (keep APK in separate location)
 raw/
-decompiled/
-# hasil dekompilasi dan berkas biner/rahasia (jangan di-commit)
-decompiled/
 decompiled-jadx/
-*.apk
-*.keystore
-*.jks
-.env
+
+# Decompiled code - hasil dekompilasi dan berkas biner/rahasia (jangan di-commit)
+decompiled/

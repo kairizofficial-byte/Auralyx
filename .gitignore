@@ -1,0 +1,45 @@
+# Secrets - NEVER commit these
+*.keystore
+*.jks
+*.properties
+!gradle.properties.example
+keystore_b64.txt
+
+# Local files
+.local/
+.hermes/
+.gradle/
+build/
+captures/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Android
+*.apk
+*.apkm
+*.aab
+*.apks
+*.apktool.yml
+*.dex
+*.jar
+captures/
+
+# Environment
+.env
+.envrc
+!.env.example
+
+# Sensitive API keys
+api_keys.json
+secrets.json
+tokens/
+
+# Large files (keep APK in separate location)
+raw/
+decompiled/

@@ -272,3 +272,73 @@ Used for:
 - `classes3.dex`: Native hooks
 - `AndroidManifest.xml`: App configuration
 - `resources.arsc`: Compiled resources
+
+---
+
+## 14. YouTube JavaScript Solver Analysis
+
+### yt.solver.lib.min.js (151,562 bytes)
+
+**Bundled Dependencies:**
+- **meriyah v6.1.4** - JavaScript parser (ISC license)
+- **astring v1.9.0** - AST generator (MIT license)
+
+**Purpose:**
+- Parse and execute YouTube cipher/JavaScript solvers
+- Generate `n` parameter solutions for video URLs
+- Derive signature functions for video playback
+
+### yt.solver.core.min.js (7,605 bytes)
+
+**Purpose:**
+- Core solver framework
+- Generate JavaScript code at runtime
+- Handle `sig` and `n` parameter challenges
+
+### Technical Details
+
+The solvers work by:
+1. Extracting JavaScript from YouTube's player
+2. Identifying `signature` and `n-parameter` functions
+3. Generating executable code via QuickJS
+4. Caching decoded tokens for playback URLs
+
+**Dependencies:**
+```javascript
+// meriyah - AST parsing
+// astring - Code generation
+// QuickJS - Runtime execution
+```
+
+### Security Implications
+- Embedded JS engine (QuickJS) runs in native library
+- Potential vector for code injection via malicious player JS
+- BotGuard bypass mechanism
+
+---
+
+## 15. Source File Inventory
+
+### Java Source Files (jadx decompiled)
+- **Total .java files:** ~400+
+- **Packages:** com.metrolist.*
+- **Main package structure:**
+  - `music/` - UI and app logic
+  - `innertube/` - YouTube API client
+  - `innertubex/` - Extended YouTube client
+  - `third-party/lastfm/` - Scrobbling
+  - `third-party/shazamkit/` - Recognition
+  - `third-party/kugou/` - Lyrics
+  - `third-party/lrclib/` - Lyrics API
+
+---
+
+## 16. Git History
+
+Initial commit prepared. Ready to push when GitHub PAT is provided.
+
+### Files Ready for Repository:
+- `docs/ARCHITECTURE_BLUEPRINT.md`
+- `docs/UPGRADE_PLAN.md`
+- `README.md`
+- `CHANGELOG.md`

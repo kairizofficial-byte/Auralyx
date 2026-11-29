@@ -43,3 +43,10 @@ tokens/
 # Large files (keep APK in separate location)
 raw/
 decompiled/
+# hasil dekompilasi dan berkas biner/rahasia (jangan di-commit)
+decompiled/
+decompiled-jadx/
+*.apk
+*.keystore
+*.jks
+.env

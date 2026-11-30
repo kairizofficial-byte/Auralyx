@@ -9,14 +9,4 @@
     <color name="auralyx_on_background">#000000</color>
     <color name="auralyx_surface">#FFFFFF</color>
     <color name="auralyx_on_surface">#000000</color>
-    
-    <!-- Material 3 colors -->
-    <color name="md_theme_primary">#5856D6</color>
-    <color name="md_theme_onPrimary">#FFFFFF</color>
-    <color name="md_theme_secondary">#5856D6</color>
-    <color name="md_theme_onSecondary">#FFFFFF</color>
-    <color name="md_theme_background">#FFFBFD</color>
-    <color name="md_theme_onBackground">#000000</color>
-    <color name="md_theme_surface">#FFFFFF</color>
-    <color name="md_theme_onSurface">#000000</color>
 </resources>

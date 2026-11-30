@@ -11,11 +11,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.icons.Icons
-import androidx.compose.material3.icons.filled.Home
-import androidx.compose.material3.icons.filled.Search
-import androidx.compose.material3.icons.filled.LibraryMusic
-import androidx.compose.material3.icons.filled.Settings
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,25 +37,25 @@ fun AuralyxApp() {
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(
-                    icon = { Icon(Icons.Filled.Home, contentDescription = stringResource(id = R.string.nav_home)) },
+                    icon = { Icon(Icons.Default.Home, contentDescription = stringResource(id = R.string.nav_home)) },
                     label = { Text(stringResource(id = R.string.nav_home)) },
                     selected = selectedIndex == 0,
                     onClick = { selectedIndex = 0 }
                 )
                 NavigationBarItem(
-                    icon = { Icon(Icons.Filled.Search, contentDescription = stringResource(id = R.string.nav_search)) },
+                    icon = { Icon(Icons.Default.Search, contentDescription = stringResource(id = R.string.nav_search)) },
                     label = { Text(stringResource(id = R.string.nav_search)) },
                     selected = selectedIndex == 1,
                     onClick = { selectedIndex = 1 }
                 )
                 NavigationBarItem(
-                    icon = { Icon(Icons.Filled.LibraryMusic, contentDescription = stringResource(id = R.string.nav_library)) },
+                    icon = { Icon(Icons.Default.LibraryMusic, contentDescription = stringResource(id = R.string.nav_library)) },
                     label = { Text(stringResource(id = R.string.nav_library)) },
                     selected = selectedIndex == 2,
                     onClick = { selectedIndex = 2 }
                 )
                 NavigationBarItem(
-                    icon = { Icon(Icons.Filled.Settings, contentDescription = stringResource(id = R.string.nav_settings)) },
+                    icon = { Icon(Icons.Default.Settings, contentDescription = stringResource(id = R.string.nav_settings)) },
                     label = { Text(stringResource(id = R.string.nav_settings)) },
                     selected = selectedIndex == 3,
                     onClick = { selectedIndex = 3 }

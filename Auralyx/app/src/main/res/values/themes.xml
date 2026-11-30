@@ -2,20 +2,9 @@
 <resources>
     <!-- Base application theme -->
     <style name="Theme.Auralyx" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <!-- Primary colors -->
+        <!-- Use default AppCompat colors -->
         <item name="colorPrimary">@color/auralyx_primary</item>
         <item name="colorOnPrimary">@color/auralyx_on_primary</item>
-        <item name="colorSecondary">@color/auralyx_secondary</item>
-        <item name="colorOnSecondary">@color/auralyx_on_secondary</item>
-        
-        <!-- Background and surface colors -->
-        <item name="android:colorBackground">@color/auralyx_background</item>
-        <item name="colorBackground">@color/auralyx_background</item>
-        <item name="colorOnBackground">@color/auralyx_on_background</item>
-        <item name="colorSurface">@color/auralyx_surface</item>
-        <item name="colorOnSurface">@color/auralyx_on_surface</item>
-        
-        <!-- Status bar -->
         <item name="android:statusBarColor">?attr/colorPrimary</item>
     </style>
 </resources>

@@ -12,10 +12,9 @@
     <application
         android:name=".AuralyxApplication"
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_launcher"
         android:label="Auralyx"
         android:theme="@style/Theme.Auralyx"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false">
 

@@ -110,6 +110,97 @@ class YouTubeHttpClient private constructor(
         }.body()
     }
     
+    /**
+     * Real InnerTube search via POST /youtubei/v1/search (WEB client).
+     * Response structure (public InnerTube docs): contents.
+     * twoColumnSearchResultsRenderer.primaryContents.sectionListRenderer.
+     * contents[].itemSectionRenderer.contents[].videoRenderer
+     */
+    suspend fun searchVideos(query: String): List<com.lumina.auralyx.domain.model.Video> {
+        val body = org.json.JSONObject()
+            .put(
+                "context",
+                org.json.JSONObject()
+                    .put(
+                        "client",
+                        org.json.JSONObject()
+                            .put("clientName", "WEB")
+                            .put("clientVersion", "2.20241126.01.00")
+                            .put("hl", "en")
+                            .put("gl", "US")
+                    )
+            )
+            .put("query", query)
+            .toString()
+
+        val response = client.post("https://www.youtube.com/youtubei/v1/search?prettyPrint=false") {
+            header("Content-Type", "application/json")
+            setBody(body)
+        }.body<String>()
+
+        return parseSearchResponse(response)
+    }
+
+    private fun parseSearchResponse(response: String): List<com.lumina.auralyx.domain.model.Video> {
+        val root = org.json.JSONObject(response)
+        val sections = root.optJSONObject("contents")
+            ?.optJSONObject("twoColumnSearchResultsRenderer")
+            ?.optJSONObject("primaryContents")
+            ?.optJSONObject("sectionListRenderer")
+            ?.optJSONArray("contents") ?: return emptyList()
+
+        val videos = mutableListOf<com.lumina.auralyx.domain.model.Video>()
+        for (i in 0 until sections.length()) {
+            val items = sections.optJSONObject(i)
+                ?.optJSONObject("itemSectionRenderer")
+                ?.optJSONArray("contents") ?: continue
+            for (j in 0 until items.length()) {
+                val vr = items.optJSONObject(j)?.optJSONObject("videoRenderer") ?: continue
+                val videoId = vr.optString("videoId", "")
+                if (videoId.isEmpty()) continue
+                val title = vr.optJSONObject("title")?.optJSONArray("runs")
+                    ?.optJSONObject(0)?.optString("text", "") ?: ""
+                val author = vr.optJSONObject("ownerText")?.optJSONArray("runs")
+                    ?.optJSONObject(0)?.optString("text", "") ?: ""
+                val lengthText = vr.optJSONObject("lengthText")?.optString("simpleText", "") ?: ""
+                val durationSeconds = parseDurationToSeconds(lengthText)
+                val thumbUrl = vr.optJSONObject("thumbnail")?.optJSONArray("thumbnails")
+                    ?.let { arr ->
+                        if (arr.length() > 0) arr.optJSONObject(arr.length() - 1)
+                            ?.optString("url", "") else ""
+                    } ?: ""
+                val viewCountText = vr.optJSONObject("viewCountText")?.optString("simpleText", "") ?: ""
+                videos.add(
+                    com.lumina.auralyx.domain.model.Video(
+                        videoId = videoId,
+                        title = title,
+                        author = author,
+                        thumbnailUrl = thumbUrl,
+                        durationSeconds = durationSeconds,
+                        viewCount = parseViewCount(viewCountText)
+                    )
+                )
+            }
+        }
+        return videos
+    }
+
+    private fun parseDurationToSeconds(text: String): Long {
+        // Formats: "3:25", "1:02:30"
+        val parts = text.split(":").mapNotNull { it.trim().toIntOrNull() }
+        return when (parts.size) {
+            2 -> parts[0] * 60L + parts[1]
+            3 -> parts[0] * 3600L + parts[1] * 60L + parts[2]
+            else -> 0L
+        }
+    }
+
+    private fun parseViewCount(text: String): Long {
+        // Formats: "1,234,567 views" or "1.234.567x ditonton" - digits only
+        val digits = text.filter { it.isDigit() }
+        return digits.toLongOrNull() ?: 0L
+    }
+
     data class ClientConfig(
         val userAgent: String = "Auralyx/4.3.6 (Linux; Android 14)",
         val connectTimeout: Int = 30,

@@ -3,11 +3,6 @@ package com.lumina.auralyx.data.network
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.UserAgent
-import io.ktor.client.plugins.contentdecode.ContentDecoder
-import io.ktor.client.plugins.contentdecode.ContentDecoderEngine
-import io.ktor.client.plugins.contentdecode.ContentDecoderEngineProvider
-import io.ktor.client.plugins.contentdecode.GzipDecoder
-import io.ktor.client.plugins.contentdecode.contentDecoding
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logging
@@ -17,11 +12,7 @@ import io.ktor.client.request.setBody
 import io.ktor.client.request.url
 import io.ktor.http.ContentType
 import io.ktor.http.HttpMethod
-import io.ktor.http.HttpPath
-import io.ktor.http.HttpStatusCode
 import io.ktor.http.path
-import io.ktor.http.userAgent
-import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 
@@ -58,22 +49,12 @@ class YouTubeHttpClient private constructor(
             }
             
             return HttpClient(OkHttp) {
-                engine {
-                    // Configure OkHttp engine if needed
-                }
-                
                 install(UserAgent) {
                     agent = config.userAgent
                 }
                 
                 install(Logging) {
                     level = if (config.debug) LogLevel.ALL else LogLevel.INFO
-                }
-                
-                install(contentDecoding) {
-                    decoders {
-                        register(ContentDecoder("gzip", GzipDecoder))
-                    }
                 }
                 
                 defaultRequest {

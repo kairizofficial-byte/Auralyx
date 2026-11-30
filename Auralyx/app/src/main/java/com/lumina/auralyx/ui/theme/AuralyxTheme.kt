@@ -12,7 +12,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.fontfamily.FontFamily
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -51,7 +51,6 @@ private val DarkColorScheme = darkColorScheme(
     outline = Color(0xFF585858),
     outlineVariant = Color(0xFF363636),
     scrim = Color(0xFF000000),
-    inverseOn = Color(0xFF121212),
     inverseSurface = Color(0xFFE4E4E8),
     inversePrimary = Color(0xFF5856D6),
 )
@@ -83,7 +82,6 @@ private val LightColorScheme = lightColorScheme(
     outline = Color(0xFF757575),
     outlineVariant = Color(0xFF757575),
     scrim = Color(0xFF000000),
-    inverseOn = Color(0xFFFCFCFF),
     inverseSurface = Color(0xFF1A1A1A),
     inversePrimary = Color(0xFF5856D6),
 )

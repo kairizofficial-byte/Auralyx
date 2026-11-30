@@ -1,5 +1,6 @@
 package com.lumina.auralyx.data.streaming
 
+import org.json.JSONObject
 import com.lumina.auralyx.data.network.YouTubeHttpClient
 import com.lumina.auralyx.domain.model.Video
 
@@ -46,11 +47,45 @@ class YouTubeStreamGenerator(
         return getBestAudioUrl(videoId)
     }
     
+    /**
+     * Parse the InnerTube player response JSON into stream URLs.
+     * The ANDROID client context returns direct playable `url` fields in
+     * streamingData.formats (muxed) and streamingData.adaptiveFormats.
+     * Fields per public InnerTube documentation: itag, url, mimeType, bitrate,
+     * quality, fps, width, height, lastModified, contentLength.
+     */
     private fun parseStreamingData(response: String): List<StreamUrl> {
-        // TODO: Parse YouTube player response JSON
-        // Look for streamingData.playabilityResult.protoBuffer
-        // Decode base64 and parse the protobuf
-        return emptyList()
+        val root = JSONObject(response)
+        val playability = root.optJSONObject("playabilityStatus")
+        if (playability?.optString("status", "OK") != "OK") {
+            return emptyList()
+        }
+        val streamingData = root.optJSONObject("streamingData") ?: return emptyList()
+
+        val result = mutableListOf<StreamUrl>()
+        for (key in listOf("formats", "adaptiveFormats")) {
+            val formats = streamingData.optJSONArray(key) ?: continue
+            for (i in 0 until formats.length()) {
+                val f = formats.optJSONObject(i) ?: continue
+                val url = f.optString("url", "")
+                if (url.isEmpty()) continue // ciphered format; needs poToken (TODO)
+                result.add(
+                    StreamUrl(
+                        url = url,
+                        mimeType = f.optString("mimeType", null),
+                        quality = f.optString("quality", null),
+                        bitrate = if (f.has("bitrate")) f.getInt("bitrate") else null,
+                        fps = if (f.has("fps")) f.getInt("fps") else null,
+                        width = if (f.has("width")) f.getInt("width") else null,
+                        height = if (f.has("height")) f.getInt("height") else null,
+                        lastModified = if (f.has("lastModified")) f.getString("lastModified").toLongOrNull() else null,
+                        contentLength = if (f.has("contentLength")) f.getString("contentLength").toLongOrNull() else null
+                    )
+                )
+            }
+        }
+        // Best quality first: highest bitrate wins
+        return result.sortedByDescending { it.bitrate ?: 0 }
     }
     
     data class StreamUrl(

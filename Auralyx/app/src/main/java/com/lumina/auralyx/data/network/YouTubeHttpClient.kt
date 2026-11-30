@@ -82,8 +82,32 @@ class YouTubeHttpClient private constructor(
         }.body()
     }
     
-    suspend fun getPlayerResponse(playerId: String): String {
-        return client.get("https://www.youtube.com/watch?v=$playerId").body()
+    /**
+     * Fetch a real InnerTube player response via POST /youtubei/v1/player.
+     * Uses the ANDROID client context, which returns direct stream URLs in
+     * streamingData.formats / adaptiveFormats (see NewPipe / yt-dlp references).
+     * Format documented from public InnerTube clients (ytget/ytdlp innertube.go,
+     * HelpFreedom/youthub pr_fetch.py): context.client fields + videoId body.
+     */
+    suspend fun getPlayerResponse(videoId: String): String {
+        val context = """
+            {"context":{"client":{
+                "clientName":"ANDROID",
+                "clientVersion":"19.26.35",
+                "androidSdkVersion":30,
+                "osName":"Android",
+                "osVersion":"11",
+                "hl":"en","gl":"US"
+            }},"videoId":"$videoId","contentCheckOk":true,"racyCheckOk":true}
+        """.trimIndent().replace("\n", "")
+
+        return client.post("https://www.youtube.com/youtubei/v1/player?prettyPrint=false") {
+            header("Content-Type", "application/json")
+            header("X-YouTube-Client-Name", "3") // ANDROID client name int
+            header("X-YouTube-Client-Version", "19.26.35")
+            header("User-Agent", "com.google.android.youtube/19.26.35 (Linux; U; Android 11) gzip")
+            setBody(context)
+        }.body()
     }
     
     data class ClientConfig(

@@ -28,7 +28,7 @@ class YouTubeStreamGenerator(
      */
     suspend fun getBestAudioUrl(videoId: String): String? {
         val urls = getStreamUrls(videoId)
-        return urls.firstOrNull { it.mime-type?.contains("audio") == true }?.url
+        return urls.firstOrNull { it.mimeType?.contains("audio") == true }?.url
     }
     
     /**
@@ -36,7 +36,7 @@ class YouTubeStreamGenerator(
      */
     suspend fun getBestVideoUrl(videoId: String): String? {
         val urls = getStreamUrls(videoId)
-        return urls.firstOrNull { it.mime-type?.contains("video") == true }?.url
+        return urls.firstOrNull { it.mimeType?.contains("video") == true }?.url
     }
     
     /**
@@ -100,12 +100,12 @@ class PoTokenGenerator {
  */
 class YouTubeProtocolParser {
     
-    fun parseDASHManifest(manifestUrl: String): List<StreamUrl> {
+    fun parseDASHManifest(manifestUrl: String): List<YouTubeStreamGenerator.StreamUrl> {
         // TODO: Parse MPD manifest
         return emptyList()
     }
     
-    fun parseHLSPlaylist(playlistUrl: String): List<StreamUrl> {
+    fun parseHLSPlaylist(playlistUrl: String): List<YouTubeStreamGenerator.StreamUrl> {
         // TODO: Parse M3U8 playlist
         return emptyList()
     }

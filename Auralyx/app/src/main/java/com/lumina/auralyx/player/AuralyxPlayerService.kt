@@ -7,13 +7,10 @@ import android.os.Bundle
 import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
-import androidx.media3.common.MetadataItem
 import androidx.media3.common.Player
 import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.notification.NotificationConsumer
-import androidx.media3.exoplayer.notification.NotificationHelper
-import androidx.media3.exoplayer.ui.PlayerView
+import androidx.media3.ui.PlayerView
 import com.lumina.auralyx.R
 
 /**
@@ -87,11 +84,11 @@ class AuralyxPlayerService : Service() {
     }
     
     private fun createNotification(): Notification {
-        // TODO: Create proper notification with media controls
+        // Use android.R.drawable.ic_play for system icon
         return Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("Auralyx")
             .setContentText("Playing")
-            .setSmallIcon(R.drawable.ic_play)
+            .setSmallIcon(android.R.drawable.ic_play)
             .build()
     }
     

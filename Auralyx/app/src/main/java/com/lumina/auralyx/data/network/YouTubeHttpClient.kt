@@ -8,6 +8,7 @@ import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.header
+import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.request.url
@@ -70,19 +71,22 @@ class YouTubeHttpClient private constructor(
     }
     
     suspend fun get(path: String, params: Map<String, String>): String {
-        return client.get {
-            url {
-                path(path)
-                parameters.appendAll(params)
-            }
-        }.body()
+        val paramStr = params.entries.joinToString("&") { "${it.key}=${it.value}" }
+        return client.get("$path?$paramStr").body()
     }
     
     suspend fun post(path: String, body: String): String {
-        return client.post {
-            url(path)
+        return client.post(path) {
             setBody(body)
         }.body()
+    }
+    
+    /**
+     * Get player response for a video
+     */
+    suspend fun getPlayerResponse(videoId: String): String {
+        val url = "https://www.youtube.com/watch?v=$videoId"
+        return client.get(url).body()
     }
     
     data class ClientConfig(

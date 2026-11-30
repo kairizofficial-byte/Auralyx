@@ -1,15 +1,12 @@
 package com.lumina.auralyx
 
 import android.app.Application
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
-import com.lumina.auralyx.common.AudioPlayerController
-import com.lumina.auralyx.common.YouTubeApiClient
-import com.lumina.auralyx.common.datastore.rememberDataStore
-import com.lumina.auralyx.common.repository.YouTubeRepository
-import com.lumina.auralyx.common.repository.VideoRepository
-import com.lumina.auralyx.ui.AuralyxApp
+import com.lumina.auralyx.data.YouTubeApiClient
+import com.lumina.auralyx.data.YouTubeWebClient
+import com.lumina.auralyx.data.RepositoryImpl
+import com.lumina.auralyx.domain.Repository
 
 /**
  * Main Application class for Auralyx
@@ -19,23 +16,33 @@ class AuralyxApplication : Application() {
 
     companion object {
         const val DATASTORE_NAME = "auralyx_prefs"
+        
+        // BuildConfig values (read from gradle.properties or environment)
+        val youtubeApiKey: String? = null // Set from local.properties
+        val debugMode: Boolean = BuildConfig.DEBUG
     }
 
     // DataStore instance (lazy initialization)
     val dataStore by preferencesDataStore(
         name = DATASTORE_NAME,
-        productionMode = { true } // Enable production mode for security
+        productionMode = { true }
     )
 
-    // Core services
-    val youTubeApiClient by lazy { YouTubeApiClient(this) }
-    val videoRepository by lazy { VideoRepository(youTubeApiClient) }
-    val youTubeRepository by lazy { YouTubeRepository(youTubeApiClient) }
-    val audioPlayer by lazy { AudioPlayerController(this) }
-
+    // Client Configuration
+    private val apiClientConfig = YouTubeApiClient.ClientConfig(
+        userAgent = "Auralyx/${BuildConfig.VERSION_NAME} (Linux; Android 14)",
+        debug = debugMode,
+        visitorId = null // Will be fetched from initial page load
+    )
+    
+    // Core services (lazy initialization)
+    val httpClient by lazy { YouTubeApiClient.getInstance(apiClientConfig) }
+    val repository by lazy { RepositoryImpl(httpClient) /*, localRepo*/ }
+    
     override fun onCreate() {
         super.onCreate()
         // Initialize core components
         // Note: YouTube API requires valid API key from Google Cloud Console
+        // Add your key to local.properties: youtube.api.key=YOUR_API_KEY
     }
 }

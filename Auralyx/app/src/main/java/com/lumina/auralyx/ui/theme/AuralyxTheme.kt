@@ -86,6 +86,7 @@ private val LightColorScheme = lightColorScheme(
     inversePrimary = Color(0xFF5856D6),
 )
 
+@Composable
 @Stable
 fun auralyxColorScheme(
     isDarkTheme: Boolean = isSystemInDarkTheme()

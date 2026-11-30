@@ -1,6 +1,7 @@
 package com.lumina.auralyx.data.network
 
 import io.ktor.client.HttpClient
+import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.UserAgent
 import io.ktor.client.plugins.defaultRequest
@@ -38,8 +39,8 @@ class YouTubeHttpClient private constructor(
         
         private fun createClient(config: ClientConfig): HttpClient {
             val okHttp = OkHttpClient.Builder()
-            okHttp.connectTimeout(config.connectTimeout, TimeUnit.SECONDS)
-            okHttp.readTimeout(config.readTimeout, TimeUnit.SECONDS)
+            okHttp.connectTimeout(config.connectTimeout.toLong(), TimeUnit.SECONDS)
+            okHttp.readTimeout(config.readTimeout.toLong(), TimeUnit.SECONDS)
             
             // Add logging interceptor for debugging
             okHttp.addInterceptor { chain ->
@@ -69,7 +70,7 @@ class YouTubeHttpClient private constructor(
     }
     
     suspend fun get(path: String, params: Map<String, String>): String {
-        return client.get(path) {
+        return client.get {
             url {
                 path(path)
                 parameters.appendAll(params)
@@ -78,7 +79,8 @@ class YouTubeHttpClient private constructor(
     }
     
     suspend fun post(path: String, body: String): String {
-        return client.post(path) {
+        return client.post {
+            url(path)
             setBody(body)
         }.body()
     }

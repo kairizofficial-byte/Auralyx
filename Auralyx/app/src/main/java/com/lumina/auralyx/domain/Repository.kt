@@ -8,6 +8,12 @@ import com.lumina.auralyx.domain.model.Settings
 import com.lumina.auralyx.domain.model.Video
 
 /**
+ * Type alias for backward compatibility
+ * Repository is now YouTubeRepository
+ */
+typealias Repository = YouTubeRepository
+
+/**
  * Repository interface for YouTube data operations
  * Uses clean architecture with dependency inversion
  */

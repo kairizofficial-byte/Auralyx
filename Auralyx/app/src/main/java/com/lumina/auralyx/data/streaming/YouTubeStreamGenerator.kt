@@ -72,8 +72,8 @@ class YouTubeStreamGenerator(
                 result.add(
                     StreamUrl(
                         url = url,
-                        mimeType = f.optString("mimeType", null),
-                        quality = f.optString("quality", null),
+                        mimeType = f.optString("mimeType").takeIf { it.isNotEmpty() },
+                        quality = f.optString("quality").takeIf { it.isNotEmpty() },
                         bitrate = if (f.has("bitrate")) f.getInt("bitrate") else null,
                         fps = if (f.has("fps")) f.getInt("fps") else null,
                         width = if (f.has("width")) f.getInt("width") else null,

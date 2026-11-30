@@ -1,7 +1,6 @@
 # Secrets - NEVER commit these
 *.keystore
 *.jks
-*.properties
 local.properties
 gradle.properties.example
 keystore_b64.txt

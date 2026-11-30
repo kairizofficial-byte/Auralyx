@@ -1,5 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.lumina.auralyx">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -18,7 +17,7 @@
         android:theme="@style/Theme.Auralyx"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:UsesCleartextTraffic="false">
+        android:usesCleartextTraffic="false">
 
         <activity
             android:name=".MainActivity"

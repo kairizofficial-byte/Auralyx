@@ -1,37 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Auralyx" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Primary colors -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorOnPrimary">@color/colorOnPrimary</item>
-        <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
-        <item name="colorOnPrimaryVariant">@color/colorOnPrimaryVariant</item>
-        
-        <!-- Secondary colors -->
-        <item name="colorSecondary">@color/colorSecondary</item>
-        <item name="colorOnSecondary">@color/colorOnSecondary</item>
-        <item name="colorSecondaryVariant">@color/colorSecondaryVariant</item>
-        <item name="colorOnSecondaryVariant">@color/colorOnSecondaryVariant</item>
-        
-        <!-- Background and surface colors -->
-        <item name="colorBackground">@color/colorBackground</item>
-        <item name="colorOnBackground">@color/colorOnBackground</item>
-        <item name="colorSurface">@color/colorSurface</item>
-        <item name="colorOnSurface">@color/colorOnSurface</item>
-        <item name="colorSurfaceVariant">@color/colorSurfaceVariant</item>
-        <item name="colorOnSurfaceVariant">@color/colorOnSurfaceVariant</item>
-        
-        <!-- Error colors -->
-        <item name="colorError">@color/colorError</item>
-        <item name="colorOnError">@color/colorOnError</item>
-        <item name="colorErrorContainer">@color/colorErrorContainer</item>
-        <item name="colorOnErrorContainer">@color/colorOnErrorContainer</item>
-        
-        <!-- Status bar -->
+    <style name="Theme.Auralyx" parent="Theme.Material3.DayNight">
+        <!-- Use Material 3 style attributes -->
+        <item name="colorPrimary">@color/md_theme_secondary</item>
+        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
+        <item name="colorSecondary">@color/md_theme_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
+        <item name="colorBackground">@color/md_theme_background</item>
+        <item name="colorOnBackground">@color/md_theme_onBackground</item>
+        <item name="colorSurface">@color/md_theme_surface</item>
+        <item name="colorOnSurface">@color/md_theme_onSurface</item>
         <item name="android_statusBarColor">?attr/colorPrimary</item>
-        
-        <!-- Material 3 defaults -->
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

@@ -58,8 +58,8 @@ dependencies {
     implementation("androidx.compose.material3:material3:1.2.1")
     implementation("androidx.compose.material3:material3-window-size-class:1.2.1")
     // Material3 Adaptive Navigation Suite (experimental)
-    implementation("androidx.compose.material3:material3-adaptive:1.2.1")
-    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.2.1")
+    implementation("androidx.compose.material3:material3-adaptive:1.3.0")
+    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.3.0")
 
     // Navigation
     implementation("androidx.navigation:navigation-compose:2.8.2")
@@ -85,10 +85,9 @@ dependencies {
 
     // Media3 ExoPlayer for video/audio playback
     implementation("androidx.media3:media3-exoplayer:1.4.1")
-    implementation("androidx.media3:media3-exoplayer-ui:1.4.1")
+    implementation("androidx.media3:media3-ui:1.4.1")
     implementation("androidx.media3:media3-common:1.4.1")
     implementation("androidx.media3:media3-session:1.4.1")
-    implementation("androidx.media3:media3-transformer:1.4.1")
 
     // Ktor HTTP Client for YouTube API
     implementation("io.ktor:ktor-client-core:2.3.11")

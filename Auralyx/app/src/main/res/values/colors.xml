@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Auralyx Brand Colors -->
-    <color name="auralyx_blue">#007AFF</color>
-    <color name="auralyx_purple">#5856D6</color>
-    <color name="auralyx_green">#34C759</color>
-    <color name="auralyx_red">#FF3B30</color>
-
-    <!-- Material 3 colors -->
+    <!-- Material 3 base colors -->
+    <color name="md_theme_primary">#5856D6</color>
     <color name="md_theme_onPrimary">#FFFFFF</color>
     <color name="md_theme_secondary">#5856D6</color>
     <color name="md_theme_onSecondary">#FFFFFF</color>

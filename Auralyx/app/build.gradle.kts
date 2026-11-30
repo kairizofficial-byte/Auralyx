@@ -26,7 +26,7 @@ android {
         kotlinCompilerExtensionVersion = "1.6.10"
     }
 
-    packagingOptions {
+    packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
@@ -63,8 +63,8 @@ dependencies {
     // Coil for images
     implementation("io.coil-kt:coil-compose:2.7.0")
 
-    // Accompanist permissions
-    implementation("com.google.accompanist:accompanist-permissions:0.35.0")
+    // Accompanist permissions (deprecated but still useful)
+    implementation("com.google.accompanist:accompanist-permissions:0.34.0")
 
     // DataStore (Preferences)
     implementation("androidx.datastore:datastore-preferences:1.1.1")
@@ -76,8 +76,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
     // Accompanist Pager (for now until Material3 TabRow is stable)
-    implementation("com.google.accompanist:accompanist-pager:0.35.0")
-    implementation("com.google.accompanist:accompanist-pager-indicators:0.35.0")
+    implementation("com.google.accompanist:accompanist-pager:0.34.0")
+    implementation("com.google.accompanist:accompanist-pager-indicators:0.34.0")
 
     // Test
     testImplementation("junit:junit:4.13.2")

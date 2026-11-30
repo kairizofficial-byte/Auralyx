@@ -5,7 +5,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import com.lumina.auralyx.data.YouTubeApiClient
 import com.lumina.auralyx.data.YouTubeWebClient
-import com.lumina.auralyx.data.RepositoryImpl
+import com.lumina.auralyx.data.YouTubeRepositoryImpl
+import com.lumina.auralyx.data.LocalRepositoryImpl
 import com.lumina.auralyx.domain.Repository
 
 /**
@@ -24,20 +25,20 @@ class AuralyxApplication : Application() {
 
     // DataStore instance (lazy initialization)
     val dataStore by preferencesDataStore(
-        name = DATASTORE_NAME,
-        productionMode = { true }
+        name = DATASTORE_NAME
     )
 
     // Client Configuration
-    private val apiClientConfig = YouTubeApiClient.ClientConfig(
+    private val apiClientConfig = YouTubeApiClient.Config(
         userAgent = "Auralyx/${BuildConfig.VERSION_NAME} (Linux; Android 14)",
-        debug = debugMode,
-        visitorId = null // Will be fetched from initial page load
+        clientVersion = "2.0",
+        deviceId = null,
+        oaid = null
     )
     
     // Core services (lazy initialization)
-    val httpClient by lazy { YouTubeApiClient.getInstance(apiClientConfig) }
-    val repository by lazy { RepositoryImpl(httpClient) /*, localRepo*/ }
+    val httpClient by lazy { YouTubeWebClient(apiClientConfig) }
+    val repository by lazy { YouTubeRepositoryImpl(httpClient, LocalRepositoryImpl()) }
     
     override fun onCreate() {
         super.onCreate()

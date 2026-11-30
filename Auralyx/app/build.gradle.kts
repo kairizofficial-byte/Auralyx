@@ -57,6 +57,9 @@ dependencies {
     // Material Design 3
     implementation("androidx.compose.material3:material3:1.2.1")
     implementation("androidx.compose.material3:material3-window-size-class:1.2.1")
+    // Material3 Adaptive Navigation Suite (experimental)
+    implementation("androidx.compose.material3:material3-adaptive:1.2.1")
+    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.2.1")
 
     // Navigation
     implementation("androidx.navigation:navigation-compose:2.8.2")
@@ -79,6 +82,26 @@ dependencies {
     // Accompanist Pager (for now until Material3 TabRow is stable)
     implementation("com.google.accompanist:accompanist-pager:0.34.0")
     implementation("com.google.accompanist:accompanist-pager-indicators:0.34.0")
+
+    // Media3 ExoPlayer for video/audio playback
+    implementation("androidx.media3:media3-exoplayer:1.4.1")
+    implementation("androidx.media3:media3-exoplayer-ui:1.4.1")
+    implementation("androidx.media3:media3-common:1.4.1")
+    implementation("androidx.media3:media3-session:1.4.1")
+    implementation("androidx.media3:media3-transformer:1.4.1")
+
+    // Ktor HTTP Client for YouTube API
+    implementation("io.ktor:ktor-client-core:2.3.11")
+    implementation("io.ktor:ktor-client-okhttp:2.3.11")
+    implementation("io.ktor:ktor-client-content-negotiation:2.3.11")
+    implementation("io.ktor:ktor-client-serialization:2.3.11")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.11")
+    implementation("io.ktor:ktor-client-logging:2.3.11")
+    implementation("io.ktor:ktor-client-encoding:2.3.11")
+
+    // Debug (only in debug builds)
+    debugImplementation("androidx.compose.ui:ui-tooling:1.7.0")
+    debugImplementation("androidx.compose.ui:ui-tooling-preview:1.7.0")
 
     // Test
     testImplementation("junit:junit:4.13.2")

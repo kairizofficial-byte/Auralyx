@@ -1,12 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Auralyx Theme Colors -->
-    <color name="auralyx_primary">#5856D6</color>
-    <color name="auralyx_on_primary">#FFFFFF</color>
-    <color name="auralyx_secondary">#5856D6</color>
-    <color name="auralyx_on_secondary">#FFFFFF</color>
-    <color name="auralyx_background">#FFFBFD</color>
-    <color name="auralyx_on_background">#000000</color>
-    <color name="auralyx_surface">#FFFFFF</color>
-    <color name="auralyx_on_surface">#000000</color>
+    <!-- Light theme colors -->
+    <color name="md_theme_light_primary">#5856D6</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#D4D4FF</color>
+    <color name="md_theme_light_onPrimaryContainer">#201A5F</color>
+    <color name="md_theme_light_secondary">#5856D6</color>
+    <color name="md_theme_light_onSecondary">#FFFFFF</color>
+    <color name="md_theme_light_secondaryContainer">#D4D4FF</color>
+    <color name="md_theme_light_onSecondaryContainer">#201A5F</color>
+    <color name="md_theme_light_background">#FFFBFD</color>
+    <color name="md_theme_light_onBackground">#000000</color>
+    <color name="md_theme_light_surface">#FFFFFF</color>
+    <color name="md_theme_light_onSurface">#000000</color>
+    <color name="md_theme_light_surfaceVariant">#E0E0E4</color>
+    <color name="md_theme_light_onSurfaceVariant">#4B4B4B</color>
+    <color name="md_theme_light_outline">#757575</color>
+    <color name="md_theme_light_error">#FF3B30</color>
+    <color name="md_theme_light_onError">#FFFFFF</color>
+    <color name="md_theme_light_errorContainer">#FFD8D8</color>
+    <color name="md_theme_light_onErrorContainer">#5E0A0A</color>
+
+    <!-- Dark theme colors -->
+    <color name="md_theme_dark_primary">#5856D6</color>
+    <color name="md_theme_dark_onPrimary">#FFFFFF</color>
+    <color name="md_theme_dark_primaryContainer">#201A5F</color>
+    <color name="md_theme_dark_onPrimaryContainer">#D4D4FF</color>
+    <color name="md_theme_dark_secondary">#5856D6</color>
+    <color name="md_theme_dark_onSecondary">#FFFFFF</color>
+    <color name="md_theme_dark_secondaryContainer">#201A5F</color>
+    <color name="md_theme_dark_onSecondaryContainer">#D4D4FF</color>
+    <color name="md_theme_dark_background">#121212</color>
+    <color name="md_theme_dark_onBackground">#FFFFFF</color>
+    <color name="md_theme_dark_surface">#1E1E1E</color>
+    <color name="md_theme_dark_onSurface">#FFFFFF</color>
+    <color name="md_theme_dark_surfaceVariant">#363636</color>
+    <color name="md_theme_dark_onSurfaceVariant">#AEAEB2</color>
+    <color name="md_theme_dark_outline">#585858</color>
+    <color name="md_theme_dark_error">#FF3B30</color>
+    <color name="md_theme_dark_onError">#FFFFFF</color>
+    <color name="md_theme_dark_errorContainer">#8C1D1D</color>
+    <color name="md_theme_dark_onErrorContainer">#FFFFFF</color>
+
+    <!-- Auralyx Brand Colors -->
+    <color name="auralyx_blue">#007AFF</color>
+    <color name="auralyx_purple">#5856D6</color>
+    <color name="auralyx_green">#34C759</color>
+    <color name="auralyx_red">#FF3B30</color>
 </resources>

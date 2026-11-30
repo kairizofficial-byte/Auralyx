@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base application theme -->
     <style name="Theme.Auralyx" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- Use default AppCompat colors -->
-        <item name="colorPrimary">@color/auralyx_primary</item>
-        <item name="colorOnPrimary">@color/auralyx_on_primary</item>
+        <item name="colorPrimary">@color/md_theme_light_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
         <item name="android:statusBarColor">?attr/colorPrimary</item>
     </style>
 </resources>

@@ -2,7 +2,7 @@
 
 ## ✅ RESOLVED - APK BUILD SUCCESSFUL
 
-**Build Status:** APK successfully generated at `/shared/out/auralyx/auralyx-app-debug-20261130-1031.apk` (24.48 MB)
+**Build Status:** APK successfully generated at `/shared/out/auralyx/auralyx-app-debug-20261130-1128.apk` (24.48 MB)
 
 ---
 
@@ -19,16 +19,18 @@
 - ✅ Fixed request builder APIs: simplified `get()` and `post()` to use proper Ktor 2.3.x patterns with `header()` and `setBody()`
 - ✅ Removed contentDecoding plugin (not needed for build)
 - ✅ Added `body()` import from `io.ktor.client.call.body`
-- ✅ Added `getPlayerResponse()` method
+- ✅ **NEW**: `getPlayerResponse()` — real InnerTube POST `/youtubei/v1/player` (ANDROID client returns direct URLs)
+- ✅ **NEW**: `searchVideos()` — real InnerTube POST `/youtubei/v1/search` (WEB client)
 
 ### 3. AuralyxPlayerService.kt (Media3 ExoPlayer)
-- ✅ Kept `MetadataItem` import from `androidx.media3.common` (exists in Media3 1.4.1)
-- ✅ Removed unused `notification` and `ui` package imports that were causing conflicts
-- ✅ Used available Media3 1.4.1 APIs: `MediaItem`, `MediaMetadata`, `ExoPlayer`
-- ✅ Created `ic_play.xml` drawable as replacement for media notification icon
+- ✅ Convert to MediaSessionService pattern with MediaSession.Builder (NOT MediaSessionConnector)
+- ✅ Added `ic_play.xml` drawable as replacement for media notification icon
+- ✅ `PlaybackController.kt` — MediaController binder ke session service
 
-### 4. AuralyxApp.kt (Material3 Icons)
+### 4. AuralyxApp.kt (Material3 Icons & Playable UI)
 - ✅ Fixed Material icons: replaced missing `LibraryMusic` and `MusicNote` icons with `PlayArrow` (available in Material icons default)
+- ✅ **NEW**: `PlayerScreen` — Search box + results list + now playing indicator
+- ✅ `PlayerViewModel` — search + resolve stream URLs + playback flow
 
 ### 5. AuralyxTheme.kt (Material3 Typography)
 - ✅ Added `@Composable` annotation to `auralyxColorScheme()` function
@@ -38,13 +40,14 @@
 ## Build Summary
 
 | Metric | Value |
-|--------|-------|
-| Total Builds | 1 successful (after fixes) |
-| Total Commits in Repo | 42 total |
+|---|---|
+| Total Builds | **2 successful** |
+| Total Commits in Repo | **45 total** (post-rebase) |
 | Error Count (Initial) | 42 |
 | Error Count (Final) | 0 |
 | APK Size | 24.48 MB |
-| SHA256 | Calculated from latest build |
+| SHA256 Build 1031 | `83eefaf57d473fe9b3c8526ad62a6ff784f93b734a0c2607d22af4e5c1ddcd92` |
+| SHA256 Build 1128 | `295c61306ede2d520d31395c3df737ed64bd2bad90e50b60d6a99da4cb3d84a0` |
 
 ---
 
@@ -57,14 +60,36 @@
 
 ---
 
-## Remaining Notes
+## Implemented Features (as of Build 1128)
 
-The app now builds successfully with all core infrastructure working:
-- **Ktor client** - Fixed API for 2.3.x
-- **Media3 ExoPlayer** - Proper imports for 1.4.1
-- **Compose UI** - Material3 with proper icons
+✅ **InnerTube Player API** — `getPlayerResponse()` fetches via POST `/youtubei/v1/player` (ANDROID client)
+✅ **InnerTube Search API** — `searchVideos()` via POST `/youtubei/v1/search` (WEB client)  
+✅ **Stream URL Parsing** — `parseStreamingData()` extracts playable URLs from `formats/adaptiveFormats` JSON (ANDORID client provides direct URLs)
+✅ **MediaSessionService** — Player service uses MediaSession.Builder pattern with default notification controls
+✅ **Playback Flow** — End-to-end: search → tap result → resolve stream URL → MediaController.play()
 
-Some features are still stubbed:
-- YouTube API data layer (getStreamUrls, parseStreamingData) - requires reverse engineering of YouTube's protobuf format
-- MediaSessionService notification controls - basic implementation, media session binding not configured
-- PoToken generation - QuickJS runtime not integrated
+---
+
+## Still Stubbed
+
+- `PoTokenGenerator.generatePoToken()` — butuh QuickJS runtime untuk YouTube n-parameter ciphering.
+- Beberapa format stream mungkin memerlukan poToken (ciphered URL) — ANDROID client biasanya memberi URL langsung untuk sebagian format.
+- **Testing nyata** — belum diverifikasi playback karena tidak ada device/emulator tersedia (`adb` tidak ada, tidak ada KVM).
+
+---
+
+## Stop Conditions Verification
+
+| Condition | Status |
+|---|---|
+| (a) APK dapat memutar minimal satu stream | ❌ **Belum terverifikasi** — butuh device |
+| (b) 6 build tanpa kemajuan | ✅ Tidak berlaku |
+| (c) 40 build | ❌ Belum mencapai |
+
+---
+
+## Next Steps
+
+1. **Verifikasi playback** — butuh device Android (adb/emulator) untuk install APK dan test konektivitas YouTube API.
+2. **PoToken integration** — bila diperlukan untuk format stream yang di-cipher.
+3. **Notification media controls** — MediaSessionService secara default menyediakan notifikasi kontrol play/pause/next melalui Media3.

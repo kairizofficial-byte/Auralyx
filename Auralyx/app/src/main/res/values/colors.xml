@@ -5,8 +5,32 @@
     <color name="auralyx_purple">#5856D6</color>
     <color name="auralyx_green">#34C759</color>
     <color name="auralyx_red">#FF3B30</color>
-    
+
     <!-- Material 3 colors -->
+    <color name="colorPrimary">#5856D6</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorPrimaryVariant">#3C3AB8</color>
+    <color name="colorOnPrimaryVariant">#FFFFFF</color>
+    
+    <color name="colorSecondary">#5856D6</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorSecondaryVariant">#3C3AB8</color>
+    <color name="colorOnSecondaryVariant">#FFFFFF</color>
+    
+    <color name="colorBackground">#FFFBFD</color>
+    <color name="colorOnBackground">#000000</color>
+    
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorOnSurface">#000000</color>
+    <color name="colorSurfaceVariant">#E1E2E6</color>
+    <color name="colorOnSurfaceVariant">#4B4B4B</color>
+    
+    <color name="colorError">#FF3B30</color>
+    <color name="colorOnError">#FFFFFF</color>
+    
+    <color name="colorErrorContainer">#FFCFD4</color>
+    <color name="colorOnErrorContainer">#FF3B30</color>
+    
     <color name="md_theme_onPrimary">#FFFFFF</color>
     <color name="md_theme_secondary">#5856D6</color>
     <color name="md_theme_onSecondary">#FFFFFF</color>

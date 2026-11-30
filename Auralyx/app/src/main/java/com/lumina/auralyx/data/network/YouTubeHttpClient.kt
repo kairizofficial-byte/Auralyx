@@ -11,9 +11,11 @@ import io.ktor.client.plugins.contentdecode.contentDecoding
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logging
-import io.ktor.client.plugins.urlsUrls
+import io.ktor.client.request.header
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.request.url
 import io.ktor.http.ContentType
-import io.ktor.http.URLParser
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpPath
 import io.ktor.http.HttpStatusCode

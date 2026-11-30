@@ -12,7 +12,7 @@ import com.lumina.auralyx.ui.theme.AuralyxTheme
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate.onCreate(savedInstanceState)
+        super.onCreate(savedInstanceState)
 
         setContent {
             AuralyxTheme {

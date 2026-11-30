@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Auralyx" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/auralyx_blue</item>
+        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
+        <item name="colorSecondary">@color/auralyx_purple</item>
+        <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
+        <item name="android_statusBarColor">?attr/colorPrimary</item>
+    </style>
+</resources>

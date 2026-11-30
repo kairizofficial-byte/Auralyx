@@ -84,11 +84,11 @@ class AuralyxPlayerService : Service() {
     }
     
     private fun createNotification(): Notification {
-        // Use android.R.drawable.ic_play for system icon
+        // Use app's own play icon
         return Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("Auralyx")
             .setContentText("Playing")
-            .setSmallIcon(android.R.drawable.ic_play)
+            .setSmallIcon(R.drawable.ic_play)
             .build()
     }
     

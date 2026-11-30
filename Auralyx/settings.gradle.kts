@@ -14,3 +14,8 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Auralyx"
 include(":app")
+
+// Set Android SDK versions
+// compileSdk = 34
+// minSdk = 24
+// targetSdk = 34

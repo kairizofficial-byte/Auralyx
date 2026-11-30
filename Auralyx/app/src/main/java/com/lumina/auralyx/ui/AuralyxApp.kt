@@ -14,7 +14,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -49,7 +49,7 @@ fun AuralyxApp() {
                     onClick = { selectedIndex = 1 }
                 )
                 NavigationBarItem(
-                    icon = { Icon(Icons.Default.LibraryMusic, contentDescription = stringResource(id = R.string.nav_library)) },
+                    icon = { Icon(Icons.Default.PlayArrow, contentDescription = stringResource(id = R.string.nav_library)) },
                     label = { Text(stringResource(id = R.string.nav_library)) },
                     selected = selectedIndex == 2,
                     onClick = { selectedIndex = 2 }

@@ -10,7 +10,6 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.PlayerView
 import com.lumina.auralyx.R
 
 /**
@@ -84,7 +83,7 @@ class AuralyxPlayerService : Service() {
     }
     
     private fun createNotification(): Notification {
-        // Use app's own play icon
+        // TODO: Create proper notification with media controls
         return Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("Auralyx")
             .setContentText("Playing")

@@ -7,14 +7,11 @@ import io.ktor.client.plugins.UserAgent
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logging
-import io.ktor.client.request.header
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.client.request.url
 import io.ktor.http.ContentType
-import io.ktor.http.HttpMethod
-import io.ktor.http.path
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 
@@ -71,8 +68,12 @@ class YouTubeHttpClient private constructor(
     }
     
     suspend fun get(path: String, params: Map<String, String>): String {
-        val paramStr = params.entries.joinToString("&") { "${it.key}=${it.value}" }
-        return client.get("$path?$paramStr").body()
+        return client.get(path) {
+            header("Accept", ContentType.Application.Json)
+            params.forEach { (key, value) ->
+                header(key, value)
+            }
+        }.body()
     }
     
     suspend fun post(path: String, body: String): String {
@@ -81,12 +82,8 @@ class YouTubeHttpClient private constructor(
         }.body()
     }
     
-    /**
-     * Get player response for a video
-     */
-    suspend fun getPlayerResponse(videoId: String): String {
-        val url = "https://www.youtube.com/watch?v=$videoId"
-        return client.get(url).body()
+    suspend fun getPlayerResponse(playerId: String): String {
+        return client.get("https://www.youtube.com/watch?v=$playerId").body()
     }
     
     data class ClientConfig(

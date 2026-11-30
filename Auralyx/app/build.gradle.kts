@@ -48,18 +48,15 @@ android {
 }
 
 dependencies {
-    // Core Android
+    // Core Android & AppCompat
     implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.2")
     implementation("androidx.activity:activity-compose:1.9.2")
-    implementation("androidx.appcompat:appcompat:1.7.0")
 
     // Material Design 3
     implementation("androidx.compose.material3:material3:1.2.1")
     implementation("androidx.compose.material3:material3-window-size-class:1.2.1")
-
-    // Material Icons Extended (for icons in Compose)
-    implementation("androidx.compose.material:material-icons-extended:1.7.0")
 
     // Navigation
     implementation("androidx.navigation:navigation-compose:2.8.2")
@@ -67,7 +64,7 @@ dependencies {
     // Coil for images
     implementation("io.coil-kt:coil-compose:2.7.0")
 
-    // Accompanist permissions (deprecated but still useful)
+    // Accompanist permissions
     implementation("com.google.accompanist:accompanist-permissions:0.34.0")
 
     // DataStore (Preferences)
@@ -79,15 +76,15 @@ dependencies {
     // Kotlinx Serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
-    // Accompanist Pager (for now until Material3 TabRow is stable)
+    // Accompanist Pager
     implementation("com.google.accompanist:accompanist-pager:0.34.0")
     implementation("com.google.accompanist:accompanist-pager-indicators:0.34.0")
 
     // Media3 ExoPlayer for video/audio playback
-    implementation("androidx.media3:media3-exoplayer:1.4.1")
-    implementation("androidx.media3:media3-ui:1.4.1")
     implementation("androidx.media3:media3-common:1.4.1")
+    implementation("androidx.media3:media3-exoplayer:1.4.1")
     implementation("androidx.media3:media3-session:1.4.1")
+    implementation("androidx.media3:media3-ui:1.4.1")
 
     // Ktor HTTP Client for YouTube API
     implementation("io.ktor:ktor-client-core:2.3.11")
@@ -96,9 +93,8 @@ dependencies {
     implementation("io.ktor:ktor-client-serialization:2.3.11")
     implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.11")
     implementation("io.ktor:ktor-client-logging:2.3.11")
-    implementation("io.ktor:ktor-client-encoding:2.3.11")
 
-    // Debug (only in debug builds)
+    // Debug
     debugImplementation("androidx.compose.ui:ui-tooling:1.7.0")
     debugImplementation("androidx.compose.ui:ui-tooling-preview:1.7.0")
 
